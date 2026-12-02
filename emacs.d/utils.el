@@ -1,3 +1,11 @@
+;;; utils -- Utilities -*- lexical-binding: t -*-
+;;;
+;;; Commentary:
+;;;
+;;;   Utilities.
+;;;
+;;; Code:
+
 (defun upcase-char ()
   "Upcase the character at point."
   (interactive)
@@ -16,3 +24,14 @@
         (upcase-char)
       (downcase-char)
       )))
+
+(defun reinstall-packages ()
+  "Reinstall all packages."
+  (interactive)
+  (package-refresh-contents)
+  (dolist (pkg (mapcar #'car package-alist))
+    (package-reinstall pkg)))
+
+(provide 'utils)
+
+;;; utils.el ends here

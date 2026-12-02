@@ -1,3 +1,22 @@
+;;; emacs -- Emacs configuration -*- lexical-binding: t -*-
+;;;
+;;; Commentary:
+;;;
+;;;   Emacs configuration.
+;;;
+;;; Code:
+
+;; Workaround for native-compiler error:
+;;
+;; ```
+;; clang: error: invalid version number in '-mmacosx-version-min=18.0'
+;; ```
+;;
+;; Run `sw_vers -productVersion` to find current version.
+;; Run `rm -rf ~/.emacs.d/eln-cache` to clear cache.
+(when (eq system-type 'darwin)
+  (setenv "MACOSX_DEPLOYMENT_TARGET" "27.2.1"))
+
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
@@ -12,19 +31,16 @@
  '(ensime-startup-notification nil)
  '(fill-column 100)
  '(ibuffer-formats
-   '((mark modified read-only locked " "
-           (name 40 -1)
-           " " filename-and-process)
-     (mark " "
-           (name 16 -1)
-           " " filename)))
+   '((mark modified read-only locked " " (name 40 -1) " " filename-and-process)
+     (mark " " (name 16 -1) " " filename)))
  '(indent-tabs-mode nil)
  '(inhibit-startup-screen t)
  '(initial-major-mode 'text-mode)
  '(js-indent-level 2)
  '(make-backup-files nil)
  '(package-selected-packages
-   '(company typescript-mode company-lsp json-mode js2-mode yasnippet lsp-ui lsp-metals lsp-mode flycheck sbt-mode unfill magit use-package yaml-mode thrift scala-mode default-text-scale))
+   '(company company-lsp default-text-scale flycheck js2-mode json-mode lsp-metals lsp-mode lsp-ui
+             magit sbt-mode scala-mode thrift typescript-mode unfill use-package yaml-mode yasnippet))
  '(python-indent-offset 2)
  '(show-paren-mode t)
  '(standard-indent 2)
@@ -48,8 +64,8 @@
         (t "~/.emacs.d/")))
 
 (defun load-user-file (file)
+  "Load FILE from current user's configuration directory."
   (interactive "f")
-  "Load a file from current user's configuration directory"
   (load-file (expand-file-name file user-init-dir)))
 
 (load-user-file "packages.el")
@@ -59,3 +75,7 @@
 (load-user-file "scala.el")
 (load-user-file "editorconfig.el")
 (load-user-file "keys.el")
+
+(provide 'emacs)
+
+;;; emacs ends here

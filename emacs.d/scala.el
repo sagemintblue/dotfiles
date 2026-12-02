@@ -1,5 +1,10 @@
-;; Scala enhancements
-;; See https://github.com/scalameta/metals/blob/main/docs/editors/emacs.md
+;;; scala -- Scala enhancements -*- lexical-binding: t -*-
+;;;
+;;; Commentary:
+;;;
+;;;   Scala enhancements.  See https://github.com/scalameta/metals/blob/main/docs/editors/emacs.md.
+;;;
+;;; Code:
 
 ;; Enable scala-mode for highlighting, indentation and motion commands
 (use-package scala-mode
@@ -74,3 +79,7 @@
   :hook
   (lsp-mode . dap-mode)
   (lsp-mode . dap-ui-mode))
+
+(provide 'scala)
+
+;;; scala.el ends here

@@ -1,3 +1,12 @@
+;;; packages -- Initializes 3p packages -*- lexical-binding: t -*-
+;;;
+;;; Commentary:
+;;;
+;;;   Here we update package-archives to include MELPA stable and use some public packages from that
+;;;   archive.
+;;;
+;;; Code:
+
 (require 'package)
 
 ;; add MELPA (Milkypostman’s Emacs Lisp Package Archive) to list of package archives
@@ -8,7 +17,8 @@
 (require 'use-package)
 
 ;; Enable defer and ensure by default for use-package
-;; Keep auto-save/backup files separate from source code:  https://github.com/scalameta/metals/issues/1027
+;; Keep auto-save/backup files separate from source code:
+;; https://github.com/scalameta/metals/issues/1027
 (setq use-package-always-defer t
       use-package-always-ensure t
       backup-directory-alist `((".*" . ,temporary-file-directory))
@@ -19,3 +29,7 @@
 
 ;; for "unfilling" paragraphs
 (use-package unfill)
+
+(provide 'packages)
+
+;;; packages.el ends here

@@ -1,3 +1,11 @@
+;;; keys -- Keyboard shortcuts -*- lexical-binding: t -*-
+;;;
+;;; Commentary:
+;;;
+;;;   Here we define keyboard shortcuts.
+;;;
+;;; Code:
+
 ;; Common commands
 (global-set-key (kbd "s-/") 'comment-or-uncomment-region)
 (global-set-key (kbd "s-s") 'sort-lines)
@@ -31,4 +39,9 @@
 (global-set-key (kbd "s-f") 'unfill-toggle)
 
 ;; Package `smerge`
-(setq smerge-command-prefix (kbd "C-c v"))
+;; broken...
+;;(setq smerge-command-prefix (kbd "C-c v"))
+
+(provide 'keys)
+
+;;; keys.el ends here

@@ -1,3 +1,11 @@
+;;; interface -- Interface customizations -*- lexical-binding: t -*-
+;;;
+;;; Commentary:
+;;;
+;;;   Interface customizations.
+;;;
+;;; Code:
+
 ;; Set default working directory to home
 (setq default-directory "~/")
 
@@ -30,3 +38,7 @@
 
   (when (display-graphic-p)
     (ns-raise-emacs)))
+
+(provide 'interface)
+
+;;; interface.el ends here
