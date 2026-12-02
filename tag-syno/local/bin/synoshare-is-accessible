@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+# Script which wraps synoshare to determine whether or not a shared folder is accessible.
+#
+# [1] https://gist.github.com/wederer/3d298691a127bf39b2e9e71b50a9bbbc
+
+# Fail on error or use of undefined variable
+set -eu -o pipefail
+
+# Do not export variables or functions
+set +a
+unset -v SHARE_NAME
+unset -v SHARE_PASSWORD
+
+# Get command line arguments
+SHARE_NAME="${1?Required parameter 'SHARE_NAME' undefined}"
+
+# Clear command line arguments
+set --
+
+# Invoke synoshare with empty environment
+result=$(sudo /usr/syno/sbin/synoshare --is_accessible "$SHARE_NAME")
+if [[ "$result" =~ "is 1.$" ]]; then
+    echo "Folder '$SHARE_NAME' is accessible" >&2
+    exit 0
+else
+    echo "Folder '$SHARE_NAME' is not accessible" >&2
+    exit 1
+fi
